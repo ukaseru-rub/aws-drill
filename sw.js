@@ -1,11 +1,12 @@
 'use strict';
 // Bump this version when publishing a new app shell.
-const CACHE = 'aws-drill-shell-20261117-v1';
-const SHELL = ['./index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'aws-drill-shell-20261117-v2';
+const SHELL = ['./index.html', './promo-links.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(SHELL);
+    await cache.addAll(SHELL.filter(url => url !== './promo-links.js'));
+    try { await cache.add('./promo-links.js'); } catch { /* optional promotion data */ }
     // Missing question data must not prevent the shell from installing.
     try { await cache.add('./questions.js'); } catch { /* supplied later by owner */ }
     await self.skipWaiting();
