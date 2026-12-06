@@ -1,6 +1,6 @@
 'use strict';
 // Bump this version when publishing a new app shell.
-const CACHE = 'aws-drill-shell-20261117-v2';
+const CACHE = 'aws-drill-shell-20261206-v3';
 const SHELL = ['./index.html', './promo-links.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
